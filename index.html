@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeepney Run: one prompt, three versions</title>
+<meta name="description" content="We gave Claude Simon Willison's prompt, 'Make it a LOT more fun', on our most boring game. Play all three versions.">
+<style>
+@font-face{font-family:'IT';font-weight:100 900;src:url(img/InterTight.ttf) format('truetype');font-display:swap}
+:root{--ink:#0E0E0C;--panel:#151512;--ivory:#F7F5EF;--honey:#FFC21A;--red:#FF4A3D;--grey:#8D8B83}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--ivory);font-family:'IT',system-ui,-apple-system,'Segoe UI',sans-serif}
+body{background-image:repeating-linear-gradient(to bottom,transparent 0 53px,rgba(255,255,255,.045) 53px 54px);min-height:100vh}
+main{max-width:980px;margin:0 auto;padding:28px 20px 56px}
+.bug{display:inline-flex;font-weight:900;font-size:14px;letter-spacing:.04em}
+.bug b{background:var(--honey);color:var(--ink);padding:7px 10px}.bug span{background:#000;color:var(--honey);padding:7px 10px;font-weight:800}
+h1{font-weight:900;font-size:clamp(34px,7vw,64px);line-height:1.04;margin:26px 0 10px}
+h1 mark{background:var(--honey);color:var(--ink);padding:0 .12em}
+.lead{color:rgba(247,245,239,.8);font-size:clamp(17px,2.4vw,20px);line-height:1.45;max-width:720px;margin:0 0 8px}
+.prompt{font-weight:800;color:var(--ivory)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0 26px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:2px solid rgba(247,245,239,.18);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--honey);transform:translateY(-3px);outline:none}
+.card img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;max-height:420px;object-position:50% 60%}
+@media (max-width:720px){.card img{aspect-ratio:16/9;max-height:none}}
+.card .t{padding:14px 16px 16px}
+.n{color:var(--honey);font-weight:800;font-size:15px}
+.lab{display:inline-block;margin:6px 0 8px;font-weight:900;font-size:22px;background:rgba(247,245,239,.1);padding:4px 10px}
+a.card:hover .lab,a.card:focus-visible .lab{background:var(--honey);color:var(--ink)}
+.card p{margin:0;color:rgba(247,245,239,.78);font-size:15px;line-height:1.4}
+.play{display:inline-block;margin-top:12px;font-weight:900;font-size:16px;color:var(--honey)}
+.note{border-left:4px solid var(--honey);padding:4px 0 4px 16px;color:rgba(247,245,239,.8);font-size:15px;line-height:1.5;max-width:760px}
+.note strong{color:var(--ivory)}
+.ask{font-weight:900;font-size:clamp(22px,4vw,30px);margin:30px 0 6px}
+.video{display:inline-block;margin-top:6px;background:var(--honey);color:var(--ink);font-weight:900;text-decoration:none;padding:12px 18px}
+.video[hidden]{display:none}
+footer{margin-top:36px;color:var(--grey);font-size:13px;line-height:1.5}
+footer a{color:var(--grey)}
+</style></head>
+<body><main>
+<div class="bug"><b>KUYA ARDEE</b><span>AI EXPERIMENTS</span></div>
+<h1>One prompt. <mark>Three versions.</mark></h1>
+<p class="lead">Simon Willison told Claude <span class="prompt">“This game isn’t fun enough yet. Make it a LOT more fun.”</span>
+His took all night. We gave Claude the same prompt on the most boring game we could make. Play all three versions and
+decide for yourself.</p>
+
+<div class="grid">
+  <a class="card" href="before/">
+    <img src="img/before.jpg" alt="The boring version: gray road, a gray box for a jeepney, potholes" width="360" height="640">
+    <div class="t"><div class="n">1</div><div class="lab">BEFORE</div>
+    <p>Our boring game. Gray boxes, one speed, no sound.</p><span class="play">Play ›</span></div>
+  </a>
+  <a class="card" href="after-blind/">
+    <img src="img/round1.jpg" alt="Round 1: a colorful jeepney, coins and FIESTA MODE" width="360" height="640">
+    <div class="t"><div class="n">2</div><div class="lab">7 MIN</div>
+    <p>Claude, round 1. Done in 7 minutes, never played: our sandbox blocked its test.</p><span class="play">Play ›</span></div>
+  </a>
+  <a class="card" href="after-playtest/">
+    <img src="img/round2.jpg" alt="Round 2: the jeepney flies off a ramp doing a barrel roll" width="360" height="640">
+    <div class="t"><div class="n">3</div><div class="lab">7 MIN + TEST</div>
+    <p>Claude, round 2, with a browser. It tested, found a bug, fixed it, added ramps. 7 minutes again.</p><span class="play">Play ›</span></div>
+  </a>
+</div>
+
+<p class="note"><strong>How to play:</strong> arrow keys or tap the left/right side of the screen. Sound starts after
+your first tap (M mutes it in versions 2 and 3). Best on a phone held upright.<br>
+<strong>Made by AI:</strong> versions 2 and 3 were written entirely by Claude (Claude Code, plain mode, the same prompt,
+fresh session each round); we only wrote the boring one. Nothing here is edited by hand.</p>
+
+<p class="ask">Which one would you keep playing?</p>
+<p class="lead">Tell us in the comments on the video.</p>
+<a class="video" id="video" href="" hidden>▶ Watch the video</a>
+
+<footer>Kuya Ardee · AI experiments. Simon’s quote: simonwillison.net (20 Oct 2026). Font: Inter Tight (SIL OFL 1.1).
+No ads, no tracking: the games keep only your high score in your own browser.</footer>
+</main>
+<script>
+// The YouTube link goes here once the Short is up (empty = the button stays hidden).
+const VIDEO_URL = '';
+if (VIDEO_URL) { const a = document.getElementById('video'); a.href = VIDEO_URL; a.hidden = false; }
+</script>
+</body></html>
